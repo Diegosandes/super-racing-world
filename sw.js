@@ -1,9 +1,11 @@
 // 一度開けば、以後は通信なしで起動する。ゲーム本体は index.html の1ファイルに入っている。
 // __VERSION__ はビルド時に中身のハッシュへ置き換わる。新しい版は、全ファイルを保存し終えてから切り替わる。
-const PREFIX = 'super-racing-world-', NAME = PREFIX + 'c7291ef7d499';
+const PREFIX = 'super-racing-world-', NAME = PREFIX + '85baa8c1e43c';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
-self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(PREFIX) && k !== NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(PREFIX) && k !== NAME).map((k) => caches.delete(k))).then((gone) => self.clients.claim().then(() => { if (gone.length) return refresh(); })))));
+// 古い版を開いたままの画面を新しい版にする。返事をした画面は、レースの邪魔にならない所で自分で開き直す。返事のない古い画面は、ここから開き直す
+const refresh = () => self.clients.matchAll({ type: 'window' }).then((cs) => Promise.all(cs.map((c) => new Promise((done) => { const ch = new MessageChannel(), t = setTimeout(() => { c.navigate(c.url).catch(() => {}); done(); }, 1500); ch.port1.onmessage = () => { clearTimeout(t); done(); }; c.postMessage('updated', [ch.port2]); }))));
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   const key = e.request.mode === 'navigate' ? './' : e.request;
