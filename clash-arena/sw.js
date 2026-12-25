@@ -1,6 +1,6 @@
 // 全ファイルを端末に保存して、通信なしで遊べるようにする係。FILES と VERSION はビルド時に入る（vite.config.ts）
 // 同じ場所にある、ほかのゲームの保存には触れない
-const FILES = ["./","assets/index-BGHXRK60.css","assets/index-c-b-11hd.js","icons/180.png","icons/192.png","icons/512.png","icons/mask.png","manifest.webmanifest"], NAME = 'clash-arena-d226bafaa045';
+const FILES = ["./","assets/index-7eBolhuL.js","assets/index-PSt9XWG7.css","icons/180.png","icons/192.png","icons/512.png","icons/mask.png","manifest.webmanifest"], NAME = 'clash-arena-bbc954be4174';
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))));
 self.addEventListener('message', e => { if (e.data === 'use') self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('clash-arena-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
