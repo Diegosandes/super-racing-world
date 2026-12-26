@@ -1,6 +1,6 @@
 // 一度開けば、以後は通信なしで起動する。新しい版は全ファイルを保存し終えたら、すぐに切り替わる
-const PREFIX = 'project-aether-', NAME = PREFIX + 'dec593dca6b4';
-const FILES = ["./","assets/index-B9CLUQlT.js","assets/index-DmGKqeoX.css","data/ground_albedo.webp","data/ground_normal.webp","data/height.bin","data/hero.bin","data/hero.json","data/leaves.webp","data/masks.bin","data/world.json","icons/180.png","icons/192.png","icons/512.png","manifest.webmanifest"];
+const PREFIX = 'project-aether-', NAME = PREFIX + '593b5b4bfb95';
+const FILES = ["./","assets/index-Cuo5cyYm.js","assets/index-CwnDZDeg.css","data/animals.bin","data/animals.json","data/ground_albedo.webp","data/ground_normal.webp","data/height.bin","data/hero.bin","data/hero.json","data/leaves.webp","data/masks.bin","data/monsters.bin","data/monsters.json","data/world.json","icons/180.png","icons/192.png","icons/512.png","manifest.webmanifest"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(PREFIX) && k !== NAME).map((k) => caches.delete(k)))).then((gone) => self.clients.claim().then(() => { if (gone.length) return refresh(); }))));
 // 古い版を開いたままの画面を新しくする。返事をした画面は遊びの邪魔にならない所で自分で開き直す。返事のない古い画面は、ここから開き直す
