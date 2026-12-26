@@ -1,0 +1,15 @@
+PROJECT AETHER ― 使用している外部素材
+
+次の素材は Poly Haven（https://polyhaven.com）が CC0 1.0（パブリックドメイン相当）で公開しているものです。
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+ゲーム用に色・大きさ・形の細かさを変更しています。
+
+地面・岩・木の皮の質感
+  forrest_ground_01 / rock_face_03 / rocky_trail / coast_sand_01 / snow_02 / forest_leaves_02 / bark_brown_02
+木の葉
+  shrub_01 / shrub_03 / fir_tree_01（小枝の絵のみ）
+3Dスキャンの植物・倒木・切り株・岩
+  fern_02 / nettle_plant / weed_plant_02 / dandelion_01 / shrub_02 / dead_tree_trunk / tree_stump_01 / rock_moss_set_01
+
+変換の手順：tools/bake/scan.py・scanleaf.py・scanprops.mjs・scanprops.py
+上記以外（主人公、動物、モンスター、地形、建物、音など）はこのプロジェクトで作ったものです。

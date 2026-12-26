@@ -4,4 +4,4 @@
 
 https://diegosandes.github.io/super-racing-world/aether/
 
-使用しているライブラリ（three.js）のライセンスは `licenses/` にあります。
+使用しているライブラリ（three.js）のライセンスと、外部素材（Poly Haven、CC0）の一覧は `licenses/` にあります。
