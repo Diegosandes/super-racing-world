@@ -1,6 +1,6 @@
 // 一度開けば、以後は通信なしで起動する。新しい版は全ファイルを保存し終えたら、すぐに切り替わる
-const PREFIX = 'project-aether-', NAME = PREFIX + '1d6c93d31aec';
-const FILES = ["./","assets/index-BX50WILS.js","assets/index-Bbk9MHle.css","data/animals.bin","data/animals.json","data/ground_albedo.webp","data/ground_normal.webp","data/height.bin","data/hero.bin","data/hero.json","data/leaves.webp","data/masks.bin","data/monsters.bin","data/monsters.json","data/scan.bin","data/scan.json","data/scan.webp","data/world.json","icons/180.png","icons/192.png","icons/512.png","licenses/assets.txt","manifest.webmanifest"];
+const PREFIX = 'project-aether-', NAME = PREFIX + '4f66433472ee';
+const FILES = ["./","assets/index-B4OzqOdA.js","assets/index-XMwY8v6m.css","data/animals.bin","data/animals.json","data/ground_albedo.webp","data/ground_normal.webp","data/height.bin","data/hero.bin","data/hero.json","data/leaves.webp","data/masks.bin","data/monsters.bin","data/monsters.json","data/scan.bin","data/scan.json","data/scan.webp","data/trees.bin","data/trees.json","data/trees.webp","data/trees_n.webp","data/world.json","icons/180.png","icons/192.png","icons/512.png","licenses/assets.txt","manifest.webmanifest"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(PREFIX) && k !== NAME).map((k) => caches.delete(k)))).then((gone) => self.clients.claim().then(() => { if (gone.length) return refresh(); }))));
 // 古い版を開いたままの画面を新しくする。返事をした画面は遊びの邪魔にならない所で自分で開き直す。返事のない古い画面は、ここから開き直す
